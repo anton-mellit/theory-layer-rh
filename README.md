@@ -56,10 +56,21 @@ Nothing under `src/Proofs/` needs to be read or trusted; it cannot change what t
 
 ```
 lake exe cache get          # Mathlib's compiled files
-lake build                  # Lean checks every proof
+lake build                  # Lean checks every proof (see below for a shortcut)
 lake env lean Check.lean    # what was proved, and from which axioms
 sha256sum -c FROZEN.sha256  # the book is the frozen one
 ```
+
+To skip the compilation of the proofs, download the compiled files from the
+[release `build`](../../releases/tag/build) and unpack them in the repository root before `lake build`
+(Linux or macOS, 64-bit; 0.9 GB download, 8 GB unpacked):
+
+```
+tar -xJf theory-layer-rh-build.tar.xz    # creates .lake/build
+```
+
+Lake then recognises the proofs as already compiled and `lake build` finishes in seconds. Without the download,
+`lake build` compiles the 800 proof files itself, which takes about an hour on a large machine.
 
 `Check.lean` is three lines. Its expected output is
 

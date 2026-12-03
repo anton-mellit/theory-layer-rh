@@ -6,9 +6,9 @@
 1. the book src/Foundations.lean is the frozen one (FROZEN.sha256) and imports nothing;
 2. src/Main.lean imports only Foundations and proof modules (Proofs.*);
 3. no sorry / admit / axiom / opaque anywhere in src/;
-4-6. in Lean (scripts/Check.lean): RH.Foundations.Claims is a structure of type Prop declared in Foundations;
-   Main declares exactly one constant, the theorem RH.claims : RH.Foundations.Claims; it depends only on the axioms
-   propext, Classical.choice and Quot.sound.
+4-5. in Lean (scripts/Check.lean): RH.Foundations.Claims is a structure of type Prop declared in Foundations;
+   Main declares exactly one constant, the theorem RH.claims : RH.Foundations.Claims;
+6. `#print axioms RH.claims` (scripts/Axioms.lean) reports exactly propext, Classical.choice and Quot.sound.
 Exit 0 when everything passes."""
 import hashlib, os, re, subprocess, sys
 
@@ -63,6 +63,13 @@ r = subprocess.run(["lake", "env", "lean", "--run", os.path.join(ROOT, "scripts"
 print(r.stdout.strip())
 if r.returncode != 0:
     errors.append("Check.lean failed:\n" + (r.stderr.strip() or r.stdout.strip())[:3000])
+EXPECTED = "'RH.claims' depends on axioms: [propext, Classical.choice, Quot.sound]"
+r = subprocess.run(["lake", "env", "lean", os.path.join(ROOT, "scripts", "Axioms.lean")],
+                   cwd=ROOT, capture_output=True, text=True)
+out = " ".join(r.stdout.split())
+print(out)
+if r.returncode != 0 or out != EXPECTED:
+    errors.append("#print axioms RH.claims: expected exactly\n  %s" % EXPECTED)
 for e in errors:
     print("FAIL", e)
 print("OK" if not errors else "%d problem(s)" % len(errors))

@@ -86,6 +86,20 @@ What a reader trusts in the end: the text of the book, the six lines of `Main.le
 
 Toolchain: Lean v4.35.0 (`lean-toolchain`), Mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 
+## Use of AI
+
+🤖 Most of this repository was written by an AI system (Claude, by Anthropic), working under the direction of
+Anton Mellit.
+
+- **The book** (`src/Foundations.lean`) was drafted by Claude and revised over many rounds on the owner's
+  instructions. The owner read and approved the final text; the design decisions (no Mathlib, everything introduced
+  by its characteristic property, existence and uniqueness claims) are his.
+- **The bridge** (`src/Proofs/Foundations/`) was written by Claude. Its proofs have not been reviewed by a human; they
+  are checked by Lean only.
+- **The compact edition** (`src/Proofs/Imported/Compact/`) is the work of its authors, who describe it as a rewriting,
+  with Claude, of Levent Alpöge's proof, itself written with Claude. See its `NOTICE` and `ATTRIBUTION.md`.
+- **This README, `NOTICE` and `Check.lean`** were written by Claude and checked by the owner.
+
 ## Licence
 
 Apache License 2.0; see `LICENSE` and `NOTICE`.

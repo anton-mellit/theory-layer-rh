@@ -3,7 +3,7 @@ Copyright 2026 Anton Mellit
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-src/Foundations.lean, src/Main.lean, src/Proofs/Foundations/ and scripts/ are original to this repository.
+src/Foundations.lean, src/Main.lean, src/Proofs/Foundations/ and Check.lean are original to this repository.
 
 Files under src/Proofs/Imported/Compact/ are taken from the compact edition (grh-compact/) of
 https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207:

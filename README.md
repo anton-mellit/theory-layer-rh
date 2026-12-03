@@ -55,20 +55,23 @@ Nothing under `src/Proofs/` needs to be read or trusted; it cannot change what t
 ## Checking
 
 ```
-lake exe cache get        # Mathlib's compiled files
-lake build                # checks every proof; about an hour on 48 cores
-python3 scripts/check.py
+lake exe cache get          # Mathlib's compiled files
+lake build                  # Lean checks every proof
+lake env lean Check.lean    # what was proved, and from which axioms
+sha256sum -c FROZEN.sha256  # the book is the frozen one
 ```
 
-`scripts/check.py` verifies that
+`Check.lean` is three lines. Its expected output is
 
-1. the book is the frozen one (`FROZEN.sha256`) and imports nothing;
-2. `Main.lean` imports only the book and proof modules;
-3. there is no `sorry`, `admit`, `axiom` or `opaque` in `src/`;
-4. `Main` declares exactly one constant, the theorem `RH.claims`, of type exactly `RH.Foundations.Claims`;
-5. `RH.claims` depends only on Lean's three standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+```
+RH.claims : RH.Foundations.Claims
+'RH.claims' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
 
-What a reader trusts in the end: the text of the book, the Lean kernel, and this check.
+The second line is Lean's own report of the axioms the proof depends on. Only the three standard axioms appear; a
+gap anywhere in the proofs (`sorry`) or an added axiom would be listed there.
+
+What a reader trusts in the end: the text of the book, the six lines of `Main.lean`, and the Lean kernel.
 
 Toolchain: Lean v4.35.0 (`lean-toolchain`), Mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 

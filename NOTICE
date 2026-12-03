@@ -1,0 +1,17 @@
+theory-layer-rh: a trusted statement of the Riemann hypothesis with a machine-checked proof
+Copyright 2026 Anton Mellit
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+src/Foundations.lean, src/Main.lean, src/Proofs/Foundations/ and scripts/ are original to this repository.
+
+Files under src/Proofs/Imported/Compact/ are taken from the compact edition (grh-compact/) of
+https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207:
+"GRH: a Lean 4 proof of the Generalized Riemann Hypothesis for Dirichlet L-functions (compact edition)",
+Copyright 2026 Anthropic, PBC, licensed under the Apache License, Version 2.0. That edition is a rewriting of
+Levent Alpöge's Lean proof. Its NOTICE and ATTRIBUTION.md are kept in src/Proofs/Imported/Compact/. The only change
+made to these files is the prefix of their import lines; each file is listed in PROVENANCE.tsv.
+
+This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+(https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and Mathlib's
+dependencies, at the revisions pinned in lake-manifest.json.
